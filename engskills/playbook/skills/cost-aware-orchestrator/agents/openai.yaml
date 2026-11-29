@@ -1,0 +1,4 @@
+interface:
+  display_name: "成本感知任务编排"
+  short_description: "在预算与质量约束内，按关键路径编排互不干扰的并行任务，缩短总交付时间"
+  default_prompt: "使用 $cost-aware-orchestrator 完成以下任务：明确目标与验收标准，在预算内主动拆出互不干扰的并行任务，按关键路径动态选择模型和调度，尽可能缩短最终验收时间。"

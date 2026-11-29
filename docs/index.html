@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>js-cli 工程技能使用指南</title>
+  <style>
+    :root { color-scheme: light; --ink:#1b292b; --muted:#4a605f; --link:#0c5a58; --line:#b6c5c0; --wash:#e8eeea }
+    * { box-sizing:border-box }
+    body { margin:0; background:#fcfbf7; color:var(--ink); font:16px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif }
+    main { max-width:860px; margin:auto; padding:clamp(24px,6vw,60px) 22px }
+    header { border-top:4px solid var(--link); padding-top:16px }
+    h1,h2,h3,p { margin:0 }
+    h1 { font-size:clamp(31px,5.5vw,52px); line-height:1.16; letter-spacing:-.03em }
+    h2 { font-size:24px; line-height:1.35; margin-bottom:10px }
+    h3 { font-size:18px; margin-bottom:3px }
+    header p { margin-top:12px; max-width:43em }
+    section { margin-top:24px; padding-top:18px; border-top:1px solid var(--line) }
+    article { margin-top:16px }
+    ol.flow { display:flex; flex-wrap:wrap; list-style:none; gap:6px; padding:0; margin:16px 0 }
+    .flow li { background:var(--wash); border:1px solid var(--line); padding:4px 10px; border-radius:3px }
+    .flow li+li::before { content:"→ "; color:var(--link) }
+    .catalog { display:grid; gap:12px 22px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)) }
+    .catalog article { border-left:3px solid var(--line); padding-left:12px; margin:0 }
+    code,pre { font-family:ui-monospace,monospace }
+    code { font-size:.9em; overflow-wrap:anywhere }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--wash); padding:14px 15px; border-radius:4px; line-height:1.55; margin:.6em 0 }
+    pre code { font-size:14px }
+    dl { display:grid; grid-template-columns:max-content 1fr; gap:10px 15px; margin:8px 0 } dt { font-weight:650; color:var(--muted) } dd { margin:0 }
+    a { color:var(--link); text-underline-offset:3px } a:focus-visible { outline:3px solid #874916; outline-offset:2px }
+    @media(max-width:530px) { main{padding:22px 15px} dl{grid-template-columns:1fr;gap:2px} dd{margin-bottom:7px} }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>js-cli 工程技能使用指南</h1>
+    <p>James Shao 的工程工具箱收录了九项技能。描述当前要做的判断，再交入手里的材料，CLI 就能在本机选择并执行相应的技能。</p>
+    <ol class="flow" aria-label="任务处理顺序"><li>任务描述与材料</li><li>选择 skill</li><li>执行检查</li><li>返回计划或判断依据</li></ol>
+  </header>
+  <section>
+    <h2>第一次运行</h2>
+    <p>在仓库根目录使用 Python 3.9 或更高版本。</p>
+    <pre><code>python3 -m engskills "检查模块依赖，安排并行开发" -i examples/contract.json</code></pre>
+    <p>结果中的 <code>skill</code> 是选中的技能，<code>routing</code> 给出选择依据。这份示例会返回 <code>status: passed</code>，并把 <code>clock</code> 和 <code>format</code> 放在同一批，等二者完成后再安排 <code>dashboard</code>。</p>
+    <p>如需使用短命令，可在已激活的 Python 虚拟环境中运行 <code>python3 -m pip install .</code>，之后用 <code>js-cli</code> 替换 <code>python3 -m engskills</code>。</p>
+  </section>
+  <section>
+    <h2>从产品需求到客户端验收</h2>
+    <p>这六个入口来自日常客户端开发。以“PRD 附了一份 HTML demo，需要交给原生客户端开发”为例，先核对需求、组件和状态的对应关系，再用旅程检查点验证实际行为。</p>
+    <pre><code>python3 -m engskills "把 PRD 和 HTML demo 拆成原生组件和验收矩阵" -i examples/handoff.json</code></pre>
+    <div class="catalog">
+      <article><h3>需求与 UI 交接</h3><p>把来源、页面状态、原生组件、操作前置条件和验收项连起来，提前暴露交接缺口。<a href="../examples/handoff.json">交接材料</a></p></article>
+      <article><h3>iOS 移植到 Android</h3><p>冻结双端基线与接口契约，按业务切片记录差异和验收依据。<a href="../examples/port.json">移植契约</a></p></article>
+      <article><h3>页面旅程验收</h3><p>把适合相同初始状态的检查点放进同次运行，核对顺序、证据来源和覆盖情况。<a href="../examples/journey.json">旅程输入</a></p></article>
+      <article><h3>按预算编排任务</h3><p>结合依赖、模型成本、文件归属和并发容量计算可执行的任务安排。<a href="../examples/orchestration.json">预算与任务</a></p></article>
+      <article><h3>从缺陷报告追查根因</h3><p>冻结预期行为和复现条件，记录修复前后与回归观察。<a href="../examples/bug.json">缺陷报告</a></p></article>
+      <article><h3>独立代码审查</h3><p>针对同一快照核对两份审查记录与发现裁定，保留尚待验证的事项。<a href="../examples/review.json">变更范围</a></p></article>
+    </div>
+    <p style="margin-top:16px">把方法交给开发 Agent 时，使用 <code>--workflow</code> 获取本机入口。五份原始 skill 随包附带参考资料、脚本或适配器。代码审查的双模型通道和设备验收需要由项目配置。<a href="../engskills/playbook/templates/prd-ui-matrix.csv">PRD 到 UI 的工作表</a></p>
+    <pre><code>python3 -m engskills --workflow "核对页面旅程的检查点覆盖"</code></pre>
+  </section>
+  <section>
+    <h2>Agent 构建中的三个判断</h2>
+    <article>
+      <h3>哪些模块可以并行开发？</h3>
+      <p><code>contract-review</code> 读取顶层的 <code>modules</code>。每个模块声明 ID、拥有的文件和依赖。工具检查重叠归属、未知依赖、循环等问题。通过时返回 <code>waves</code>，阻塞时用 <code>findings</code> 指出需要修改的字段。判断范围是提交的模块计划。<a href="../examples/contract.json">模块计划示例</a></p>
+    </article>
+    <article>
+      <h3>验收失败后，哪一块可以交给谁修？</h3>
+      <pre><code>python3 -m engskills "验收失败，谁来修？" -i examples/repair.json</code></pre>
+      <p><code>repair-triage</code> 对照 <code>failure_receipt</code> 与 <code>ownership</code>，核对同一候选版本、检查项及文件的复现和复验记录。此示例的 <code>decision</code> 为 <code>ready_for_scoped_repair</code>。这里的 <code>passed</code> 表示已有证据足以分派修复。实际改动与复验由工程项目执行。<a href="../examples/repair.json">修复回执示例</a></p>
+    </article>
+    <article>
+      <h3>网络重试是否会多扣一次库存？</h3>
+      <pre><code>python3 -m engskills "给库存预留设计重放与写后读验收" -i examples/state.json</code></pre>
+      <p><code>state-write-acceptance</code> 按 <code>state_contract</code> 中的更正、持久化、外部动作和缓存行为选择验收场景。只有契约时返回 <code>planned</code> 和 <code>plan_id</code>。在项目中执行检查，再提供绑定到该计划和该次运行的 <code>observations</code>，CLI 就能对记录的测量值给出结论。<a href="../examples/state.json">状态契约示例</a></p>
+    </article>
+  </section>
+  <section>
+    <h2>补齐材料或消除歧义</h2>
+    <dl>
+      <dt><code>needs_input</code></dt><dd>任务已经指向一个技能。按 <code>required_key</code> 和 <code>example</code> 准备 JSON，再通过 <code>-i</code> 传入文件。<code>-i -</code> 从标准输入读取。</dd>
+      <dt><code>needs_clarification</code></dt><dd>现有线索无法唯一选出技能。查看 <code>routing.candidates</code>，把请求改写成一个当前要回答的问题。例如，把“检查模块依赖并判断失败怎么修”拆成两次调用，分别提供模块计划和失败回执。</dd>
+      <dt><code>blocked</code></dt><dd>已执行的技能发现冲突、检查未通过或证据不足。根据输出中的字段位置或原因修正计划或补充实测记录，再运行同一任务。</dd>
+    </dl>
+    <pre><code>python3 -m engskills --list
+python3 -m engskills "检查模块依赖" --guide</code></pre>
+    <p><code>--list</code> 查看已登记的技能和输入键，<code>--guide</code> 阅读自动选中技能的完整材料要求。</p>
+  </section>
+</main>
+</body>
+</html>

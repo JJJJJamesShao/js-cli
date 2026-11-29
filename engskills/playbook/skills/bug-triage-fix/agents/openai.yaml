@@ -1,0 +1,6 @@
+interface:
+  display_name: "BUG 根因筛查与修复"
+  short_description: "每次明确问题来源，独立核实根因并按本轮授权范围修复和复审"
+  default_prompt: "使用 $bug-triage-fix 筛查本轮提供的问题来源；来源缺失或有歧义时先向我确认，再开始调查。"
+policy:
+  allow_implicit_invocation: false

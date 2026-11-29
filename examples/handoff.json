@@ -1,0 +1,30 @@
+{
+  "ui_handoff": {
+    "platform": "Android",
+    "baseline": "booking-sample-r6",
+    "entry_state": "form",
+    "sources": [
+      {"id": "product", "kind": "prd", "approved": true, "locator": "spec/booking#acceptance", "revision": "req-2"},
+      {"id": "story", "kind": "demo", "approved": true, "locator": "design/booking#reserve", "revision": "story-3", "html": "<section data-state='form'><button data-component='reserve' data-action='submit'>Reserve</button></section><section data-state='checking'><button data-component='refresh' data-action='lookup'>Check status</button></section><section data-state='confirmed'><p data-component='summary'>Room reserved</p></section>"},
+      {"id": "service", "kind": "api", "approved": true, "locator": "api/booking#reservation", "revision": "v2"}
+    ],
+    "components": [
+      {"id": "reserve", "native": "Button", "adaptation": "Keep the primary action above the keyboard inset"},
+      {"id": "refresh", "native": "OutlinedButton", "adaptation": "Expose an accessible status-check label"},
+      {"id": "summary", "native": "Text", "adaptation": "Wrap the room name at large font sizes"}
+    ],
+    "states": [
+      {"id": "form", "source": "story", "components": ["reserve"]},
+      {"id": "checking", "source": "story", "components": ["refresh"]},
+      {"id": "confirmed", "source": "story", "components": ["summary"]}
+    ],
+    "requirements": [
+      {"id": "ac-confirm", "source": "product", "checkpoint": "The confirmed reservation shows the selected room"},
+      {"id": "ac-recover", "source": "product", "checkpoint": "Reading the original request returns its booking without a second create"}
+    ],
+    "actions": [
+      {"id": "submit", "component": "reserve", "from": "form", "to": "confirmed", "trigger": "Tap Reserve", "precondition": "Selected room and slot are available", "mode": "write", "contract": "service", "receipt": "Booking confirmation for the original request and selected room", "on_failure": "form", "on_unknown": "checking", "reconcile_with": "lookup", "requirements": ["ac-confirm"], "platform_check": "Primary action reachable with keyboard open"},
+      {"id": "lookup", "component": "refresh", "from": "checking", "to": "confirmed", "trigger": "Tap Check status", "precondition": "Original request ID is retained", "mode": "read", "contract": "service", "on_failure": "checking", "requirements": ["ac-recover"], "platform_check": "Status can be read with TalkBack"}
+    ]
+  }
+}

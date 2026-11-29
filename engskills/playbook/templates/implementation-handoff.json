@@ -1,0 +1,18 @@
+{
+  "example": true,
+  "slice": "表单编辑与恢复",
+  "targetPlatform": "填实际平台",
+  "prd": {"path": "spec/requirements.html", "revision": "填修订和摘要"},
+  "approvedDesign": {"path": "design/storyboard.html", "revision": "填批准稿版本和摘要", "confirmedBy": "填审批依据"},
+  "sourceBaseline": "填源端已集成交付或内容摘要",
+  "targetBaseline": "填目标端提交或内容摘要",
+  "contracts": [{"path": "contracts/openapi.yaml", "revision": "填环境、修订和摘要"}],
+  "acceptanceIds": ["AC-FORM-01", "AC-FORM-02"],
+  "sharedComponents": ["页面壳", "表单输入", "原位反馈"],
+  "ownedPaths": [],
+  "sharedPathsAndConsumers": [],
+  "decisions": [],
+  "openQuestions": ["原保存回执的只读核对能力是否已部署到目标环境"],
+  "outOfScope": ["其它页面及发布"],
+  "manifestsAndEvidence": []
+}

@@ -1,0 +1,24 @@
+{
+  "journey_contract": {
+    "scope": "Public-library demo: add an available book to a reading list",
+    "source_digest": "209ceea045fe74ec7933f49e2478a45abb41a6901d537baec0900faeccece414",
+    "readiness": {
+      "requirements": {"ref": "demo/spec#add", "constraint": "Adding the same book twice must leave one list entry"},
+      "design": {"ref": "demo/design#list", "constraint": "The add control changes state after saving"},
+      "development": {"ref": "demo/development#ui-test", "constraint": "Launch the sample application through its UI test target"},
+      "testing": {"ref": "demo/testing#seed", "constraint": "Restore the empty list and public catalog before each journey"}
+    },
+    "environments": ["compact-phone"],
+    "journeys": [
+      {
+        "id": "Library/addBook",
+        "start_state": "signed-in reader with an empty list and one book in the catalog",
+        "launch_budget": 1,
+        "checkpoints": [
+          {"id": "catalog", "page": "catalog", "assertion": "The seed book is visible and the add control is enabled", "requirement_refs": ["LIB-1"]},
+          {"id": "saved", "page": "reading list", "assertion": "After tapping add twice, the list contains exactly one matching entry", "requirement_refs": ["LIB-2"]}
+        ]
+      }
+    ]
+  }
+}

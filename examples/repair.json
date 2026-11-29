@@ -1,0 +1,22 @@
+{
+  "ownership": {"src/labels.py": "labels"},
+  "failure_receipt": {
+    "candidate_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "check": "label_keeps_accent",
+    "file": "src/labels.py",
+    "public": {
+      "candidate_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "check": "label_keeps_accent",
+      "file": "src/labels.py",
+      "status": "failed",
+      "expected": "café",
+      "actual": "cafe"
+    },
+    "independent": {
+      "candidate_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "check": "label_keeps_accent",
+      "file": "src/labels.py",
+      "status": "failed"
+    }
+  }
+}

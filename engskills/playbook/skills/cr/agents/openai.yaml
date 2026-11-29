@@ -1,0 +1,6 @@
+interface:
+  display_name: "CR 代码审查"
+  short_description: "提示词触发宿主 CR 与本机 Kimi Code 独立双重审查及证据裁定"
+  default_prompt: "使用 $cr，让宿主 CR 和本机 Kimi Code 独立审查当前工作区，再按证据裁定分歧，报告两方状态与结论。"
+policy:
+  allow_implicit_invocation: false

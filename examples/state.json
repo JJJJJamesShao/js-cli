@@ -1,0 +1,11 @@
+{
+  "state_contract": {
+    "operation": "reserve inventory units",
+    "persistent": true,
+    "correctable": true,
+    "external_effect": true,
+    "cached_reads": true,
+    "initial_value": 8,
+    "corrected_value": 6
+  }
+}

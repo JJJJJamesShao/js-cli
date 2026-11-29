@@ -1,0 +1,7 @@
+{
+  "modules": [
+    {"id": "clock", "files": ["src/clock.py"], "depends_on": [], "layer": "foundation", "contract": "Return the next tick."},
+    {"id": "format", "files": ["src/format.py"], "depends_on": [], "layer": "shared", "contract": "Format a numeric reading."},
+    {"id": "dashboard", "files": ["src/dashboard.py"], "depends_on": ["clock", "format"], "layer": "domain", "contract": "Display the formatted reading."}
+  ]
+}

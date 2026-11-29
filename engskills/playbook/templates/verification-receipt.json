@@ -1,0 +1,30 @@
+{
+  "example": true,
+  "snapshot": "填实际验证源码摘要",
+  "artifactSha256": null,
+  "selectedAcceptanceIds": ["AC-FORM-01", "AC-FORM-02"],
+  "selectionReason": "本次改动触及保存入口与恢复分支",
+  "environment": "填离线夹具、TEST 或指定设备",
+  "journeys": [
+    {
+      "id": "FORM-EDIT-AND-RETURN",
+      "initialState": "同账号、同对象，允许编辑",
+      "checkpoints": ["原稿回填", "保存一次", "成功回原详情"]
+    },
+    {
+      "id": "UNKNOWN-WRITE-RECOVERY",
+      "initialState": "原写入已发出且回执未知",
+      "checkpoints": ["输入保留", "只读核对原请求", "无重复写入"]
+    }
+  ],
+  "checks": {
+    "contract": {"status": "not_run", "evidence": null},
+    "visual": {"status": "not_run", "evidence": null},
+    "journey": {"status": "not_run", "evidence": null},
+    "build": {"status": "not_run", "evidence": null},
+    "device": {"status": "not_run", "evidence": null},
+    "deployment": {"status": "not_run", "evidence": null}
+  },
+  "integration": "填集成结果或待办",
+  "pending": []
+}

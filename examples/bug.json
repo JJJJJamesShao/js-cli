@@ -1,0 +1,12 @@
+{
+  "bug_report": {
+    "case_id": "filtered-list-count",
+    "environment": "Local desktop fixture with one archived and two active notes",
+    "steps": ["Open the notes list", "Select Active", "Read the count above the list"],
+    "expected_basis": "The count describes the rows visible in the current filter.",
+    "expected": "2 notes",
+    "actual": "3 notes",
+    "regression_check": "all-notes-count",
+    "regression_expected": "3 notes"
+  }
+}

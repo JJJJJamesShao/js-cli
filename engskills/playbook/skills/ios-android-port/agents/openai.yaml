@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS 完整移植 Android"
+  short_description: "基于自有 iOS 源码调研并移植 UI、API、交互、动效与素材"
+  default_prompt: "使用 $ios-android-port 调研我的 iOS 和 Android 工程，先给出差距、技术路线与逐模块移植方案。"

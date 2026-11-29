@@ -1,0 +1,18 @@
+{
+  "orchestration": {
+    "max_parallel": 2,
+    "budget": 24,
+    "spent": 2,
+    "reserve": 3,
+    "profiles": [
+      {"id": "general", "skills": ["build", "check"], "unit_cost": 2},
+      {"id": "specialist", "skills": ["build", "design", "check"], "unit_cost": 4}
+    ],
+    "tasks": [
+      {"id": "contract", "outcome": "Freeze the booking response format", "artifact": "booking-schema", "acceptance": "Both clients decode the sample receipt", "needs": ["design"], "units": 1, "duration": 3, "writes": ["repo/schema"]},
+      {"id": "client", "outcome": "Display a confirmed room reservation", "artifact": "booking-view", "acceptance": "A confirmed booking names its room", "needs": ["build"], "depends_on": ["contract"], "units": 2, "duration": 3, "reads": ["repo/schema/v1"], "writes": ["repo/client"]},
+      {"id": "help", "outcome": "Document room booking hours", "artifact": "help-page", "acceptance": "Published hours match the policy card", "needs": ["build"], "units": 1, "duration": 8, "writes": ["repo/help"]},
+      {"id": "review", "outcome": "Independently verify the confirmation", "artifact": "view-check", "acceptance": "Inspect the room label after confirmation", "needs": ["check"], "depends_on": ["client"], "independent_of": "client", "units": 1, "duration": 1, "reads": ["repo/client"], "writes": ["device/simulator"]}
+    ]
+  }
+}

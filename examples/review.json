@@ -1,0 +1,9 @@
+{
+  "change_review": {
+    "candidate_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "purpose": "The notes header should count only the rows displayed by the active filter.",
+    "files": ["notes/header.py", "tests/test_header.py"],
+    "check": "active notes header for a fixture with one archived and two active notes",
+    "expected": "2 notes"
+  }
+}

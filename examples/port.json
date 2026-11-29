@@ -1,0 +1,29 @@
+{
+  "port_contract": {
+    "scope": "Public-library demo: close the saved-search modal and return to the shelf",
+    "ios_build": "library-ios-12",
+    "android_build": "library-android-9",
+    "items": [
+      {
+        "id": "dismiss-search",
+        "kind": "navigation",
+        "source": "Shelf/SaveSearchView.swift#cancel",
+        "behavior": "Dismiss an uncommitted search on each platform and return to the shelf",
+        "fixture": "library-en-guest-empty-search",
+        "expected": "shelf visible, no saved search",
+        "strategy": "substitute",
+        "difference": "iOS close control and Android system Back invoke the same cancel action",
+        "decision_ref": "DEMO-AC-2"
+      },
+      {
+        "id": "cancel-drag",
+        "kind": "motion",
+        "source": "Shelf/PanelTransition.swift#interrupt",
+        "behavior": "Interrupt the closing gesture before the sheet crosses its threshold",
+        "fixture": "library-en-guest-draft",
+        "expected": "sheet settles open and draft stays intact",
+        "strategy": "reimplement"
+      }
+    ]
+  }
+}

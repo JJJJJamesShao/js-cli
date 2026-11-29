@@ -1,0 +1,4 @@
+interface:
+  display_name: "页面旅程测试 Harness"
+  short_description: "安装按页面集中专项、检查点留证和覆盖门禁的测试 Harness"
+  default_prompt: "Use $page-journey-harness to install and integrate a page-based UI testing harness into the current project."

@@ -1,5 +1,7 @@
 # js-cli · James Shao’s CLI
 
+[![Engineering skills CI](https://github.com/JJJJJamesShao/js-cli/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/JJJJJamesShao/js-cli/actions/workflows/checks.yml)
+
 用中英文描述一个工程问题，附上手里的材料。`js-cli` 会选择并执行对应的 skill，在 JSON 结果里说明选择依据。9 个入口覆盖 Agent 构建、客户端开发和工程验收。运行时使用 Python 标准库，离线即可选技能。
 
 ## 试一次
@@ -19,6 +21,21 @@ python -m pip install .
 js-cli "按 token 预算编排任务" -i examples/orchestration.json
 js-cli --workflow "从缺陷清单追查根因"
 ```
+
+## 可复跑的验收示例
+
+以库存预留为例，先生成写入验收计划，再运行合成回执的通过与阻断用例。从仓库根目录运行：
+
+```sh
+python3 -m engskills "回执丢失后重放会重复建单吗" -i examples/state.json
+python3 -m unittest discover -s tests -p 'test_state.py' -v
+```
+
+- CLI 返回 `state-write-acceptance` 和 `planned`，同时给出 `plan_id` 与七项检查。此时已有可执行的验证计划。
+- 测试提交绑定同一计划的完整回执，并断言验收为 `passed`。重启后重放同一请求若产生两个写入，或并发场景缺少实测回执，测试会断言验收为 `blocked`。
+- 命令中的回执为合成数据，用于复跑验收检查器。实际交付由 runner 收集观察值，再按对应的 `plan_id` 回填核对。
+
+主分支 CI 在 Python 3.9 和 3.13 上运行测试，并从仓库外冒烟验证安装后的各个技能入口。 [GitHub Actions 检查](https://github.com/JJJJJamesShao/js-cli/actions/workflows/checks.yml)
 
 ## 技能目录
 

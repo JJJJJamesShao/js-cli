@@ -51,7 +51,7 @@ python3 -m unittest discover -s tests -p 'test_state.py' -v
 | 已有失败用例及回执，判断具体谁来修哪个文件，或是否具备关单证据 | [repair-triage](engskills/skills/repair-triage/SKILL.md) | [失败回执](examples/repair.json) |
 | 写入完成后遇到更正、重放、重启或回执丢失，设计并核对可观察的状态验收 | [state-write-acceptance](engskills/skills/state-write-acceptance/SKILL.md) | [写入契约](examples/state.json) |
 
-三个入口来自 AgentGen 的构建与验收。客户端开发实践贡献了五个完整的 Agent 工作流，以及从 PRD、演示稿和交接模板提炼出的第六个入口。所有样例均为合成数据。
+三个入口来自 AgentGen 的构建与验收。 [AgentGen 脱敏验收案例](https://jjjjjamesshao.github.io/Tech-Know-How/cases/agentgen-acceptance.html) 展示原工单如何续跑，以及隔离容器如何验证回执丢失与并发批准。客户端开发实践贡献了五个完整的 Agent 工作流，以及从 PRD、演示稿和交接模板提炼出的第六个入口。所有样例均为合成数据。
 
 ## 两种用法
 
